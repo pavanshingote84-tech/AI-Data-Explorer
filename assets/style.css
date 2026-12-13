@@ -1,0 +1,201 @@
+
+/* =========================================
+   AI DATAPILOT - FINAL PREMIUM UI
+   ========================================= */
+
+.stApp {
+    background: #080F1E;
+    color: #EAF2FF;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.block-container {
+    max-width: 1800px;
+    padding: 1.4rem 1.5rem 2rem;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background: #142139;
+    border-right: 1px solid #263B5B;
+}
+
+section[data-testid="stSidebar"] .block-container {
+    padding: 1.5rem 1rem;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+    color: #F5F8FF;
+    font-weight: 700;
+}
+
+p, label, span {
+    color: inherit;
+}
+
+/* Buttons */
+.stButton > button {
+    background: linear-gradient(110deg, #1677F9, #2458D8);
+    color: #FFFFFF;
+    border: 1px solid #347EF5;
+    border-radius: 9px;
+    min-height: 42px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    background: #348BFF;
+    border-color: #62A6FF;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+/* Metric Cards */
+[data-testid="stMetric"] {
+    background: linear-gradient(145deg, #15243B, #101C30);
+    border: 1px solid #263B5B;
+    border-radius: 13px;
+    padding: 18px;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #A9BCD8;
+}
+
+[data-testid="stMetricValue"] {
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+/* Input Fields */
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input {
+    background: #142139;
+    color: #FFFFFF;
+    border: 1px solid #304666;
+    border-radius: 9px;
+}
+
+/* Select Boxes */
+.stSelectbox div[data-baseweb="select"] {
+    background: #142139;
+    border-radius: 8px;
+}
+
+/* Containers and Cards */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: #101D32;
+    border: 1px solid #263B5B;
+    border-radius: 13px;
+}
+
+/* Data Tables */
+[data-testid="stDataFrame"] {
+    border: 1px solid #263B5B;
+    border-radius: 10px;
+}
+
+/* File Uploader */
+[data-testid="stFileUploader"] {
+    background: #101D32;
+    border: 1px dashed #3985F5;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+/* Alerts */
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab"] {
+    color: #B7C8E0;
+}
+
+.stTabs [aria-selected="true"] {
+    color: #60A5FA;
+}
+
+/* Dividers */
+hr {
+    border-color: #263B5B;
+}
+
+/* Links */
+a {
+    color: #60A5FA !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080F1E;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #344B6B;
+    border-radius: 10px;
+}
+
+/* Footer */
+footer {
+    visibility: hidden;
+}
+
+
+/* Sidebar Navigation - Professional Style */
+
+section[data-testid="stSidebar"] .stButton button {
+    background: transparent;
+    color: #D5E2F5;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    text-align: left;
+    justify-content: flex-start;
+}
+
+section[data-testid="stSidebar"] .stButton button:hover {
+    background: #223654;
+    border-color: #36547C;
+    color: #FFFFFF;
+}
+
+section[data-testid="stSidebar"] .stButton button[kind="primary"] {
+    background: linear-gradient(110deg, #1677F9, #2458D8);
+    color: #FFFFFF;
+    border-color: #347EF5;
+}
+
+/* CLEAR ACTIVE SIDEBAR NAVIGATION */
+
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] {
+    background: linear-gradient(100deg, #1677F9, #2458D8) !important;
+    color: #FFFFFF !important;
+    border: 1px solid #4595FF !important;
+    border-left: 5px solid #38D9FF !important;
+    border-radius: 9px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(22, 119, 249, 0.25);
+}
+
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"] {
+    background: transparent !important;
+    color: #C5D3E8 !important;
+    border: 1px solid transparent !important;
+    border-left: 5px solid transparent !important;
+    border-radius: 9px !important;
+    font-weight: 500 !important;
+}
+
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"]:hover {
+    background: #223654 !important;
+    color: #FFFFFF !important;
+    border-color: #36547C !important;
+}

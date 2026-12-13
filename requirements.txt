@@ -1,0 +1,14 @@
+
+streamlit
+pandas
+numpy
+sqlalchemy
+google-genai
+python-dotenv
+plotly
+openpyxl
+xlsxwriter
+fpdf2
+kaleido
+scipy
+xlrd
