@@ -4,6 +4,9 @@ import pandas as pd
 import plotly.graph_objects as go
 from pathlib import Path
 from app_pages.upload_data import render_upload_data
+from app_pages.data_management import render_data_management
+from app_pages.data_cleaning import render_data_cleaning
+from core.storage import initialize_database, load_all_datasets
 
 # ==========================================
 # AI DATAPILOT - FINAL DASHBOARD
@@ -56,8 +59,12 @@ OTHER_MENU = [
 if "active_page" not in st.session_state:
     st.session_state.active_page = "Dashboard"
 
+# Initialize Permanent Storage
+initialize_database()
+
+# Load Saved Datasets
 if "datasets" not in st.session_state:
-    st.session_state.datasets = {}
+    st.session_state.datasets = load_all_datasets()
 
 if "reports_generated" not in st.session_state:
     st.session_state.reports_generated = 0
@@ -158,39 +165,13 @@ st.markdown(
     unsafe_allow_html=True
 )
 
+
 # ==========================================
-# DASHBOARD
+# PREMIUM MIDNIGHT PURPLE DASHBOARD
 # ==========================================
 
 if active_page == "Dashboard":
 
-    # Welcome Banner
-    st.markdown(
-        """
-        <div style="
-            background:linear-gradient(110deg,#071A3B,#0B3472,#101F43);
-            border:1px solid #2459A0;
-            border-radius:15px;
-            padding:30px;
-            margin-bottom:20px;
-        ">
-            <h2 style="font-size:29px; margin-bottom:10px;">
-                Welcome to AI DataPilot 👋
-            </h2>
-            <p style="font-size:16px; color:#D6E7FF;
-                      max-width:650px;">
-                Your intelligent workspace to upload, explore,
-                analyze and understand data.
-            </p>
-            <p style="font-size:13px; color:#78BDFF;">
-                Ask Anything. Analyze Everything.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-    # Calculate real metrics from loaded datasets
     datasets = st.session_state.datasets
 
     total_datasets = len(datasets)
@@ -198,194 +179,319 @@ if active_page == "Dashboard":
     total_columns = sum(len(df.columns) for df in datasets.values())
     total_reports = st.session_state.reports_generated
 
-    # KPI Cards
+    
+    # HERO SECTION
+    st.html("""
+        <div style="
+            background:linear-gradient(120deg,#21143B,#432477,#6D28D9);
+            border:1px solid #8B5CF6;
+            border-radius:20px;
+            padding:32px;
+            margin-bottom:25px;
+            box-shadow:0 8px 30px rgba(139,92,246,0.15);
+        ">
+            <div style="
+                color:#DDD6FE;
+                font-size:11px;
+                letter-spacing:3px;
+                font-weight:700;
+            ">WELCOME TO YOUR AI WORKSPACE</div>
+
+            <h1 style="
+                color:#FFFFFF;
+                font-size:34px;
+                margin:12px 0;
+            ">Your Data. Your Intelligence. Your AI.</h1>
+
+            <p style="
+                color:#E9DDFF;
+                font-size:15px;
+                max-width:650px;
+            ">
+                Explore your datasets, discover meaningful insights
+                and transform raw data into smarter decisions.
+            </p>
+
+            <div style="
+                color:#C4B5FD;
+                font-size:13px;
+                font-weight:600;
+                margin-top:15px;
+            ">✦ ASK ANYTHING. ANALYZE EVERYTHING.</div>
+        </div>
+    """)
+
+    
+
+    # KPI SECTION
+    st.markdown("### 📊 Workspace Overview")
+
     c1, c2, c3, c4 = st.columns(4)
 
     with c1:
-        st.metric("📁 Datasets", total_datasets)
+        st.metric("📁 Total Datasets", f"{total_datasets:,}")
 
     with c2:
         st.metric("📄 Total Records", f"{total_records:,}")
 
     with c3:
-        st.metric("▦ Columns", total_columns)
+        st.metric("▦ Total Columns", f"{total_columns:,}")
 
     with c4:
-        st.metric("📑 Reports Generated", total_reports)
+        st.metric("📑 Reports Generated", f"{total_reports:,}")
 
     st.markdown("---")
 
-    # Data Overview and Quick Actions
-    left_col, right_col = st.columns([2.1, 1])
+    # ANALYTICS AND QUICK ACTIONS
+    left_col, right_col = st.columns([1.8, 1])
 
     with left_col:
 
-        with st.container(border=True):
-            st.markdown("### 📊 Your Data Overview")
+        st.markdown("### 📈 Dataset Analytics")
 
-            if datasets:
-                dataset_names = list(datasets.keys())
+        if datasets:
 
-                selected_dataset = st.selectbox(
-                    "Select Dataset",
-                    dataset_names,
-                    key="dashboard_dataset"
-                )
+            chart_data = pd.DataFrame({
+                "Dataset": list(datasets.keys()),
+                "Records": [
+                    len(df) for df in datasets.values()
+                ]
+            })
 
-                df = datasets[selected_dataset]
+            fig = go.Figure()
 
-                st.caption(
-                    f"Showing record count for {selected_dataset}"
-                )
-
-                fig = go.Figure()
-
-                fig.add_trace(
-                    go.Bar(
-                        x=["Total Records"],
-                        y=[len(df)],
-                        marker_color="#2585FF",
-                        text=[f"{len(df):,}"],
-                        textposition="outside"
-                    )
-                )
-
-                fig.update_layout(
-                    height=280,
-                    margin=dict(l=20, r=20, t=20, b=20),
-                    paper_bgcolor="rgba(0,0,0,0)",
-                    plot_bgcolor="rgba(0,0,0,0)",
-                    font=dict(color="#DCE8F8"),
-                    showlegend=False,
-                    yaxis=dict(
-                        gridcolor="#263B5B",
-                        title="Records"
+            fig.add_trace(
+                go.Bar(
+                    x=chart_data["Dataset"],
+                    y=chart_data["Records"],
+                    marker=dict(
+                        color=chart_data["Records"],
+                        colorscale=[
+                            [0, "#6D28D9"],
+                            [0.5, "#8B5CF6"],
+                            [1, "#C4B5FD"]
+                        ],
+                        line=dict(
+                            color="#A78BFA",
+                            width=1
+                        )
                     ),
-                    xaxis=dict(showgrid=False)
+                    text=chart_data["Records"].apply(
+                        lambda x: f"{x:,}"
+                    ),
+                    textposition="outside"
                 )
+            )
 
-                st.plotly_chart(
-                    fig,
-                    use_container_width=True
+            fig.update_layout(
+                height=350,
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                font=dict(color="#E9DDFF"),
+                margin=dict(l=15, r=15, t=25, b=15),
+                showlegend=False,
+                xaxis=dict(
+                    title="Datasets",
+                    tickangle=-0,
+                    showgrid=False
+                ),
+                yaxis=dict(
+                    title="Total Records",
+                    gridcolor="#302449",
+                    zeroline=False
                 )
+            )
 
-            else:
-                st.markdown(
-                    """
-                    <div style="padding:35px 15px;
-                                text-align:center;">
-                        <div style="font-size:42px;">📊</div>
-                        <h3 style="color:#DCE8F8;">
-                            Your Data Overview
-                        </h3>
-                        <p style="color:#91A9C8;">
-                            Upload your first dataset to see
-                            interactive charts and analytics here.
-                        </p>
-                    </div>
-                    """,
-                    unsafe_allow_html=True
-                )
-
-    with right_col:
-
-        with st.container(border=True):
-            st.markdown("### ⚡ Quick Actions")
-
-            if st.button(
-                "📂  Upload New Dataset",
+            st.plotly_chart(
+                fig,
                 use_container_width=True
-            ):
-                st.session_state.active_page = "Upload Data"
-                st.rerun()
+            )
 
-            if st.button(
-                "💬  Chat With Your Data",
-                use_container_width=True
-            ):
-                st.session_state.active_page = "Chat With Data"
-                st.rerun()
+        else:
 
-            if st.button(
-                "📊  Explore Visualizations",
-                use_container_width=True
-            ):
-                st.session_state.active_page = "Data Visualization"
-                st.rerun()
-
-            if st.button(
-                "💡  Get Business Insights",
-                use_container_width=True
-            ):
-                st.session_state.active_page = "Business Insights"
-                st.rerun()
-
-    st.markdown(" ")
-
-    # Bottom Sections
-    bottom_left, bottom_middle, bottom_right = st.columns(
-        [1, 1.35, 1]
-    )
-
-    with bottom_left:
-        with st.container(border=True):
-            st.markdown("### ✨ What You Can Do")
-
-            features = [
-                "Ask questions in natural language",
-                "Analyze CSV and Excel datasets",
-                "Generate interactive charts",
-                "Discover business insights",
-                "Create professional reports"
-            ]
-
-            for feature in features:
-                st.markdown(
-                    f"<p style='color:#D5E5F8;'>"
-                    f"🟢 {feature}</p>",
-                    unsafe_allow_html=True
-                )
-
-    with bottom_middle:
-        with st.container(border=True):
-            st.markdown("### 🕒 Recent Activity")
-
-            if datasets:
-                for name, df in list(datasets.items())[-5:]:
-                    st.markdown(
-                        f"🟢 Dataset available: **{name}**"
-                    )
-                    st.caption(
-                        f"{len(df):,} records · "
-                        f"{len(df.columns)} columns"
-                    )
-            else:
-                st.info(
-                    "No recent activity yet. "
-                    "Upload a dataset to get started."
-                )
-
-    with bottom_right:
-        with st.container(border=True):
-            st.markdown(
-                """
-                <div style="text-align:center; padding:10px 2px;">
-                    <div style="font-size:38px;">🚀</div>
-                    <h3>Unlock AI Analytics</h3>
-                    <p style="color:#A9BCD8;">
-                        Turn your data into actionable insights.
-                    </p>
-                </div>
-                """,
-                unsafe_allow_html=True
+            st.info(
+                "No datasets available. Upload your first dataset "
+                "to view analytics."
             )
 
             if st.button(
-                "Explore AI DataPilot →",
+                "📂 Upload Your First Dataset",
+                key="empty_dashboard_upload",
                 use_container_width=True
             ):
                 st.session_state.active_page = "Upload Data"
                 st.rerun()
+
+    with right_col:
+
+        st.markdown("### ⚡ Quick Actions")
+
+        if st.button(
+            "📂 Upload New Dataset",
+            key="dashboard_upload",
+            use_container_width=True
+        ):
+            st.session_state.active_page = "Upload Data"
+            st.rerun()
+
+        if st.button(
+            "💬 Chat With Your Data",
+            key="dashboard_chat",
+            use_container_width=True
+        ):
+            st.session_state.active_page = "Chat With Data"
+            st.rerun()
+
+        if st.button(
+            "🧹 Clean Your Data",
+            key="dashboard_clean",
+            use_container_width=True
+        ):
+            st.session_state.active_page = "Data Cleaning"
+            st.rerun()
+
+        if st.button(
+            "📊 Create Visualizations",
+            key="dashboard_visualize",
+            use_container_width=True
+        ):
+            st.session_state.active_page = "Data Visualization"
+            st.rerun()
+
+        if st.button(
+            "💡 Business Insights",
+            key="dashboard_insights",
+            use_container_width=True
+        ):
+            st.session_state.active_page = "Business Insights"
+            st.rerun()
+
+    st.markdown("---")
+
+    # BOTTOM SECTION
+    st.markdown("### ✨ Explore AI DataPilot")
+
+    b1, b2, b3 = st.columns(3)
+
+    with b1:
+
+        st.markdown(
+            """
+            <div style="
+                background:#171426;
+                border:1px solid #49366B;
+                border-radius:15px;
+                padding:20px;
+                min-height:150px;
+            ">
+                <div style="font-size:28px;">🤖</div>
+                <h4 style="color:#C4B5FD;">AI Data Assistant</h4>
+                <p style="color:#B9A5D5;font-size:13px;">
+                    Ask questions and understand your data
+                    using natural language.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    with b2:
+
+        st.markdown(
+            """
+            <div style="
+                background:#171426;
+                border:1px solid #49366B;
+                border-radius:15px;
+                padding:20px;
+                min-height:150px;
+            ">
+                <div style="font-size:28px;">📊</div>
+                <h4 style="color:#C4B5FD;">Smart Analytics</h4>
+                <p style="color:#B9A5D5;font-size:13px;">
+                    Discover patterns, trends and
+                    meaningful business insights.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    with b3:
+
+        st.markdown(
+            """
+            <div style="
+                background:#171426;
+                border:1px solid #49366B;
+                border-radius:15px;
+                padding:20px;
+                min-height:150px;
+            ">
+                <div style="font-size:28px;">📑</div>
+                <h4 style="color:#C4B5FD;">Reports & Exports</h4>
+                <p style="color:#B9A5D5;font-size:13px;">
+                    Prepare professional reports and
+                    export analytical results.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    # RECENT DATASETS
+    st.markdown("---")
+    st.markdown("### 🕒 Available Datasets")
+
+    if datasets:
+
+        for name, df in list(datasets.items())[-5:]:
+
+            with st.container(border=True):
+
+                col1, col2, col3 = st.columns([2, 1, 1])
+
+                with col1:
+                    st.markdown(f"**📁 {name}**")
+
+                with col2:
+                    st.caption(f"{len(df):,} Records")
+
+                with col3:
+                    st.caption(f"{len(df.columns)} Columns")
+
+    else:
+
+        st.info(
+            "No datasets available. Start by uploading your data."
+        )
+
+    # FOOTER MESSAGE
+    st.markdown(
+        """
+        <div style="
+            background:linear-gradient(90deg,#171426,#29203D);
+            border:1px solid #49366B;
+            border-radius:12px;
+            padding:18px;
+            text-align:center;
+            margin-top:20px;
+        ">
+            <span style="color:#C4B5FD;font-weight:600;">
+                ◈ AI DataPilot
+            </span>
+            <p style="color:#A78BFA;font-size:12px;margin:5px;">
+                Your Personal AI Data Analyst
+            </p>
+            <p style="color:#B9A5D5;font-size:12px;margin:0;">
+                Ask Anything. Analyze Everything.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
 
 # ==========================================
 # OTHER PAGES
@@ -396,137 +502,13 @@ elif active_page == "Chat With Data":
     st.info("AI-powered data conversation will be implemented in a later step.")
 
 elif active_page == "Data Management":
-    st.markdown("### 🗂️ Data Management")
-    st.info("View, search, filter and manage your datasets.")
+    render_data_management()
 
+elif active_page == "Data Cleaning":
+    render_data_cleaning()
 
 elif active_page == "Upload Data":
     render_upload_data()
-
-elif active_page == "Data Cleaning":
-    st.markdown("### 🧹 Data Cleaning Studio")
-    st.info("Clean missing values, duplicates and incorrect data types.")
-
-    if uploaded_files:
-        st.success(
-            f"{len(uploaded_files)} file(s) selected."
-        )
-
-        for file in uploaded_files:
-            st.markdown(f"**📄 {file.name}**")
-
-        if st.button(
-            "Import Dataset",
-            type="primary",
-            use_container_width=True
-        ):
-
-            imported_count = 0
-
-            for uploaded_file in uploaded_files:
-
-                try:
-                    file_extension = Path(
-                        uploaded_file.name
-                    ).suffix.lower()
-
-                    if file_extension == ".csv":
-
-                        df = pd.read_csv(uploaded_file)
-
-                        dataset_name = Path(
-                            uploaded_file.name
-                        ).stem
-
-                        st.session_state.datasets[
-                            dataset_name
-                        ] = df
-
-                        imported_count += 1
-
-                    elif file_extension in [".xlsx", ".xls"]:
-
-                        excel_sheets = pd.read_excel(
-                            uploaded_file,
-                            sheet_name=None
-                        )
-
-                        for sheet_name, df in excel_sheets.items():
-
-                            dataset_name = (
-                                f"{Path(uploaded_file.name).stem}"
-                                f"_{sheet_name}"
-                            )
-
-                            st.session_state.datasets[
-                                dataset_name
-                            ] = df
-
-                            imported_count += 1
-
-                except Exception as error:
-
-                    st.error(
-                        f"Could not import {uploaded_file.name}: "
-                        f"{error}"
-                    )
-
-            if imported_count > 0:
-                st.success(
-                    f"Successfully imported "
-                    f"{imported_count} dataset(s)!"
-                )
-
-                st.rerun()
-
-    st.markdown("---")
-
-    st.markdown("### 📊 Imported Datasets")
-
-    datasets = st.session_state.datasets
-
-    if datasets:
-
-        for dataset_name, df in datasets.items():
-
-            with st.expander(
-                f"📁 {dataset_name} | "
-                f"{len(df):,} Records | "
-                f"{len(df.columns)} Columns"
-            ):
-
-                st.markdown("**Dataset Preview**")
-
-                st.dataframe(
-                    df.head(10),
-                    use_container_width=True
-                )
-
-                st.markdown("**Column Information**")
-
-                column_info = pd.DataFrame({
-                    "Column Name": df.columns,
-                    "Data Type": df.dtypes.astype(str).values,
-                    "Missing Values": df.isna().sum().values
-                })
-
-                st.dataframe(
-                    column_info,
-                    use_container_width=True,
-                    hide_index=True
-                )
-
-    else:
-
-        st.info(
-            "No datasets imported yet. "
-            "Upload your first CSV or Excel file above."
-        )
-
-
-elif active_page == "Data Cleaning":
-    st.markdown("### 🧹 Data Cleaning Studio")
-    st.info("Clean missing values, duplicates and incorrect data types.")
 
 elif active_page == "SQL Query Lab":
     st.markdown("### 💻 SQL Query Lab")

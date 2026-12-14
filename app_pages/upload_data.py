@@ -2,6 +2,7 @@
 import streamlit as st
 import pandas as pd
 from pathlib import Path
+from core.storage import save_dataset
 
 
 def render_upload_data():
@@ -33,6 +34,7 @@ def render_upload_data():
             use_container_width=True
         ):
 
+            
             for uploaded_file in uploaded_files:
 
                 try:
@@ -44,13 +46,17 @@ def render_upload_data():
                         uploaded_file.name
                     ).stem
 
+                    if file_name.lower().endswith(".csv"):
+                        file_name = Path(file_name).stem
+
+                    file_name = file_name.replace("_", " ").title()
+
                     if extension == ".csv":
 
                         df = pd.read_csv(uploaded_file)
 
-                        st.session_state.datasets[
-                            file_name
-                        ] = df
+                        st.session_state.datasets[file_name] = df
+                        save_dataset(file_name, df)
 
                     elif extension in [".xlsx", ".xls"]:
 
@@ -61,13 +67,13 @@ def render_upload_data():
 
                         for sheet_name, df in sheets.items():
 
-                            dataset_name = (
-                                f"{file_name}_{sheet_name}"
-                            )
+                            if len(sheets) == 1:
+                                dataset_name = file_name
+                            else:
+                                dataset_name = f"{file_name} - {sheet_name}"
 
-                            st.session_state.datasets[
-                                dataset_name
-                            ] = df
+                            st.session_state.datasets[dataset_name] = df
+                            save_dataset(dataset_name, df)
 
                     st.success(
                         f"Imported: {uploaded_file.name}"
@@ -79,61 +85,3 @@ def render_upload_data():
                         f"Unable to import "
                         f"{uploaded_file.name}: {error}"
                     )
-
-            st.rerun()
-
-    st.markdown("---")
-
-    st.markdown("### 📊 Imported Datasets")
-
-    datasets = st.session_state.datasets
-
-    if not datasets:
-
-        st.info(
-            "No datasets imported yet. "
-            "Upload your first CSV or Excel file."
-        )
-
-        return
-
-    for dataset_name, df in datasets.items():
-
-        with st.expander(
-            f"📁 {dataset_name} | "
-            f"{len(df):,} Records | "
-            f"{len(df.columns)} Columns"
-        ):
-
-            col1, col2, col3 = st.columns(3)
-
-            col1.metric("Rows", f"{len(df):,}")
-            col2.metric("Columns", len(df.columns))
-            col3.metric(
-                "Missing Values",
-                f"{df.isna().sum().sum():,}"
-            )
-
-            st.markdown("**Dataset Preview**")
-
-            st.dataframe(
-           df,
-           use_container_width=True,
-           height=500,
-           hide_index=True
-)
-
-            st.markdown("**Column Information**")
-
-            column_info = pd.DataFrame({
-                "Column Name": df.columns.astype(str),
-                "Data Type": df.dtypes.astype(str).values,
-                "Missing Values": df.isna().sum().values,
-                "Unique Values": df.nunique().values
-            })
-
-            st.dataframe(
-                column_info,
-                use_container_width=True,
-                hide_index=True
-            )
