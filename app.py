@@ -3,6 +3,7 @@ import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
 from pathlib import Path
+from app_pages.upload_data import render_upload_data
 
 # ==========================================
 # AI DATAPILOT - FINAL DASHBOARD
@@ -400,21 +401,11 @@ elif active_page == "Data Management":
 
 
 elif active_page == "Upload Data":
+    render_upload_data()
 
-    st.markdown("### 📂 Upload Your Dataset")
-    st.write(
-        "Upload CSV or Excel files to start exploring "
-        "your data with AI DataPilot."
-    )
-
-    st.markdown("---")
-
-    uploaded_files = st.file_uploader(
-        "Choose your data files",
-        type=["csv", "xlsx", "xls"],
-        accept_multiple_files=True,
-        help="Supported formats: CSV, XLSX and XLS"
-    )
+elif active_page == "Data Cleaning":
+    st.markdown("### 🧹 Data Cleaning Studio")
+    st.info("Clean missing values, duplicates and incorrect data types.")
 
     if uploaded_files:
         st.success(
