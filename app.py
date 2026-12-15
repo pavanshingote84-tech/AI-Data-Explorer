@@ -6,7 +6,9 @@ from pathlib import Path
 from app_pages.upload_data import render_upload_data
 from app_pages.data_management import render_data_management
 from app_pages.data_cleaning import render_data_cleaning
+from app_pages.sql_query_lab import render_sql_query_lab
 from core.storage import initialize_database, load_all_datasets
+from app_pages.sql_query_lab import render_sql_query_lab
 
 # ==========================================
 # AI DATAPILOT - FINAL DASHBOARD
@@ -511,7 +513,7 @@ elif active_page == "Upload Data":
     render_upload_data()
 
 elif active_page == "SQL Query Lab":
-    st.markdown("### 💻 SQL Query Lab")
+    render_sql_query_lab()
     st.info("Write, validate and execute SQL queries safely.")
 
 elif active_page == "Data Visualization":
