@@ -25,10 +25,10 @@ def render_sql_query_lab():
 
         st.session_state["sql_history_migrated"] = True
 
-    st.title("🧪 SQL Query Lab")
-    st.caption("Write, execute and analyze SQL queries on your datasets.")
+   # st.title("🧪 SQL Query Lab")
+   # st.caption("Write, execute and analyze SQL queries on your datasets.")
 
-    st.markdown("---")
+    #st.markdown("---")
 
     # Dataset Selection
     datasets = st.session_state.get("datasets", {})
@@ -119,6 +119,7 @@ LIMIT 10;"""
     # Execute Query
     st.markdown("---")
 
+    
     if st.button("▶️ Execute SQL Query", type="primary"):
 
         if not sql_query.strip():
@@ -152,7 +153,7 @@ LIMIT 10;"""
                 st.session_state["sql_result"] = result_df
                 st.session_state["sql_error"] = None
 
-                               # Save SQL Query History Permanently
+                # Save SQL Query History Permanently
                 save_query_history(
                     selected_dataset,
                     sql_query
@@ -161,6 +162,7 @@ LIMIT 10;"""
             except Exception as e:
                 st.session_state["sql_result"] = None
                 st.session_state["sql_error"] = str(e)
+
 
      
      
@@ -196,8 +198,21 @@ LIMIT 10;"""
                     with st.expander(
                         f"Query {len(history) - index} | {item['time']}"
                     ):
+                       
                         st.caption(f"Dataset: {item['dataset']}")
                         st.code(item["query"], language="sql")
+
+
+                        if st.button(
+                            "📋 Use This Query",
+                            key=f"use_sql_history_{item['id']}",
+                            on_click=lambda query=item["query"]: st.session_state.update(
+                                {"sql_query_input": query}
+                            )
+                        ):
+                            pass
+
+
 
                 with col2:
                     if st.button(

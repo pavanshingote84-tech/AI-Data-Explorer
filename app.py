@@ -2,6 +2,8 @@
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
+import plotly.express as px
+from app_pages.data_visualization import render_data_visualization
 from pathlib import Path
 from app_pages.upload_data import render_upload_data
 from app_pages.data_management import render_data_management
@@ -517,8 +519,9 @@ elif active_page == "SQL Query Lab":
     st.info("Write, validate and execute SQL queries safely.")
 
 elif active_page == "Data Visualization":
-    st.markdown("### 📈 Data Visualization Studio")
-    st.info("Create interactive charts and visualizations.")
+    render_data_visualization()
+
+#
 
 elif active_page == "Business Insights":
     st.markdown("### 💡 Business Insights")
