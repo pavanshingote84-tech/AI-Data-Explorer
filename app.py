@@ -11,14 +11,14 @@ from core.storage import initialize_database, load_all_datasets
 from app_pages.sql_query_lab import render_sql_query_lab
 
 # ==========================================
-# AI DATAPILOT - FINAL DASHBOARD
+# AI DATA EXPLORER - FINAL DASHBOARD
 # ==========================================
 
 BASE_DIR = Path(__file__).parent
 CSS_FILE = BASE_DIR / "assets" / "style.css"
 
 st.set_page_config(
-    page_title="AI DataPilot",
+    page_title="AI DATA EXPLORER",
     page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -81,11 +81,11 @@ with st.sidebar:
         """
         <div style="padding:15px 5px 22px 5px;">
             <h1 style="color:#27B8FF; font-size:27px;">
-                ◈ AI DataPilot
+                ◈  AI DATA EXPLORER
             </h1>
             <p style="font-size:10px; letter-spacing:2px;
                       color:#D5E2F5; font-weight:700;">
-                YOUR PERSONAL AI DATA ANALYST
+                YOUR INTELLIGENT DATA ANALYTICS PLATFORM
             </p>
             <p style="font-size:12px; color:#9DB4D2;">
                 Ask Anything. Analyze Everything.
@@ -135,7 +135,7 @@ with st.sidebar:
         """
         <div style="padding:8px 4px; color:#8FA6C5;
                     font-size:12px;">
-            <b style="color:#39B9FF;">AI DataPilot</b><br>
+            <b style="color:#39B9FF;"> AI DATA EXPLORER</b><br>
             Version 1.0.0<br>
             Intelligent Data Analytics
         </div>
@@ -154,13 +154,13 @@ st.markdown(
     <div style="margin-bottom:20px;">
         <p style="color:#46A5FF; font-size:11px;
                   letter-spacing:2px; font-weight:700;">
-            AI DATAPILOT / WORKSPACE
+             AI DATA EXPLORER / WORKSPACE
         </p>
         <h1 style="font-size:31px; margin:0;">
             {active_page}
         </h1>
         <p style="color:#A9BCD8; margin-top:7px;">
-            Your Personal AI Data Analyst
+            Your Intelligent Data Analytics Platform
         </p>
     </div>
     """,
@@ -371,7 +371,7 @@ if active_page == "Dashboard":
     st.markdown("---")
 
     # BOTTOM SECTION
-    st.markdown("### ✨ Explore AI DataPilot")
+    st.markdown("### ✨ Explore  AI DATA EXPLORER")
 
     b1, b2, b3 = st.columns(3)
 
@@ -480,10 +480,10 @@ if active_page == "Dashboard":
             margin-top:20px;
         ">
             <span style="color:#C4B5FD;font-weight:600;">
-                ◈ AI DataPilot
+                ◈  AI DATA EXPLORER
             </span>
             <p style="color:#A78BFA;font-size:12px;margin:5px;">
-                Your Personal AI Data Analyst
+                Your Intelligent Data Analytics Platform
             </p>
             <p style="color:#B9A5D5;font-size:12px;margin:0;">
                 Ask Anything. Analyze Everything.
@@ -542,7 +542,7 @@ elif active_page == "Settings":
 
 elif active_page == "Help & Guide":
     st.markdown("### 📖 Help & Guide")
-    st.info("Learn how to use AI DataPilot.")
+    st.info("Learn how to use  AI DATA EXPLORER.")
 
 # ==========================================
 # FOOTER
@@ -554,7 +554,7 @@ st.markdown(
     """
     <div style="text-align:center; color:#8298B5;
                 font-size:11px; padding:10px;">
-        AI DataPilot | Ask Anything. Analyze Everything.
+         AI DATA EXPLORER | Ask Anything. Analyze Everything.
     </div>
     """,
     unsafe_allow_html=True

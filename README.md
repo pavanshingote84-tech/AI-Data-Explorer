@@ -1,6 +1,6 @@
-\# ◈ AI DataPilot
+\# ◈ AI Data Explorer
 
-\### Your Personal AI Data Analyst
+\### Your Intelligent Data Analytics Platform
 
 
 
@@ -8,7 +8,7 @@
 
 
 
-AI DataPilot is an AI-powered data analytics platform designed to help users upload, manage, clean, explore and analyze datasets through an intuitive interface.
+AI Data Explorer is an AI-powered data analytics platform designed to help users upload, manage, clean, explore and analyze datasets through an intuitive interface.
 
 
 
@@ -16,7 +16,7 @@ AI DataPilot is an AI-powered data analytics platform designed to help users upl
 
 
 
-AI DataPilot aims to simplify data analytics by combining Python-based data processing, interactive dashboards, database storage and AI-powered analysis.
+AI Data Explorer aims to simplify data analytics by combining Python-based data processing, interactive dashboards, database storage and AI-powered analysis.
 
 
 
@@ -256,5 +256,6 @@ GitHub: \[pavanshingote84-tech](https://github.com/pavanshingote84-tech)
 
 
 
-\*\*AI DataPilot | Ask Anything. Analyze Everything.\*\*
+\*\*AI Data Explorer | Ask Anything. Analyze Everything.\*\*
+
 

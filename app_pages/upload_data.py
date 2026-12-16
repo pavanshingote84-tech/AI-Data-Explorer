@@ -11,7 +11,7 @@ def render_upload_data():
 
     st.write(
         "Upload CSV or Excel files to start exploring "
-        "your data with AI DataPilot."
+       "your data with AI Data Explorer." 
     )
 
     st.markdown("---")
