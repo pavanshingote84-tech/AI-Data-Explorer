@@ -94,7 +94,7 @@ AI Data Explorer aims to simplify data analytics by combining Python-based data 
 
 ```text
 
-AI-DataPilot/
+AI-Data-Explorer/
 
 │
 
@@ -160,9 +160,9 @@ AI-DataPilot/
 
 ```bash
 
-git clone https://github.com/pavanshingote84-tech/AI-DataPilot.git
+git clone https://github.com/pavanshingote84-tech/AI-Data-Explorer.git
 
-cd AI-DataPilot
+cd AI-Data-Explorer
 
 ```
 
@@ -257,5 +257,6 @@ GitHub: \[pavanshingote84-tech](https://github.com/pavanshingote84-tech)
 
 
 \*\*AI Data Explorer | Ask Anything. Analyze Everything.\*\*
+
 
 
