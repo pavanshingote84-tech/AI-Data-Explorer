@@ -3,6 +3,11 @@ import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
 import plotly.express as px
+from app_pages.chat_with_data import render_chat_with_data
+from app_pages.chat_history import render_chat_history
+from app_pages.export_center import render_export_center
+from app_pages.report_generation import render_report_generation
+from app_pages.chat_with_data import render_chat_with_data
 from app_pages.data_visualization import render_data_visualization
 from pathlib import Path
 from app_pages.upload_data import render_upload_data
@@ -502,8 +507,7 @@ if active_page == "Dashboard":
 # ==========================================
 
 elif active_page == "Chat With Data":
-    st.markdown("### 💬 Ask Questions About Your Data")
-    st.info("AI-powered data conversation will be implemented in a later step.")
+    render_chat_with_data()
 
 elif active_page == "Data Management":
     render_data_management()
@@ -528,16 +532,13 @@ elif active_page == "Business Insights":
     st.info("Discover patterns, trends and business opportunities.")
 
 elif active_page == "Report Generation":
-    st.markdown("### 📑 Report Generation")
-    st.info("Generate professional PDF and Excel reports.")
+    render_report_generation()
 
 elif active_page == "Chat History":
-    st.markdown("### 🕘 Chat History")
-    st.info("View and continue previous data conversations.")
+    render_chat_history()
 
 elif active_page == "Export Center":
-    st.markdown("### 📤 Export Center")
-    st.info("Export datasets, query results and reports.")
+    render_export_center()
 
 elif active_page == "Settings":
     st.markdown("### ⚙️ Settings")
