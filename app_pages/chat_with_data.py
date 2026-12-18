@@ -8,6 +8,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
 
+from app_pages.settings import get_setting
+
 from core.chat_history import (
     initialize_chat_history,
     create_conversation_id,
@@ -308,6 +310,8 @@ def execute_analysis(df, plan):
 def create_analysis_plan(client, df, question):
 
     context = build_dataset_context(df)
+    model = get_setting("gemini_model", GEMINI_MODEL)
+    temperature = float(get_setting("temperature", 0.2))
 
     prompt = f"""
 You are a professional Data Analyst.
@@ -357,8 +361,9 @@ RETURN ONLY VALID JSON:
 """
 
     response = client.models.generate_content(
-        model=GEMINI_MODEL,
-        contents=prompt
+        model=model,
+        contents=prompt,
+        config={"temperature": temperature}
     )
 
     text = (response.text or "").strip()
@@ -395,6 +400,16 @@ def explain_analysis_result(
     result
 ):
 
+    model = get_setting("gemini_model", GEMINI_MODEL)
+    temperature = float(get_setting("temperature", 0.2))
+    response_detail = get_setting("response_detail", "Balanced")
+    language = get_setting("language", "English")
+    detail_instruction = {
+        "Concise": "Keep the explanation short and direct.",
+        "Balanced": "Give a clear explanation with useful details.",
+        "Detailed": "Give a thorough explanation with context and implications.",
+    }.get(response_detail, "Give a clear explanation with useful details.")
+
     prompt = f"""
 You are an expert Data Analyst in AI Data Explorer.
 
@@ -420,8 +435,9 @@ INSTRUCTIONS:
 """
 
     response = client.models.generate_content(
-        model=GEMINI_MODEL,
-        contents=prompt
+        model=model,
+        contents=prompt,
+        config={"temperature": temperature}
     )
 
     return response.text or "No explanation generated."
@@ -522,7 +538,8 @@ def render_chat_with_data():
             "role": "user",
             "content": question
         })
-        save_chat_message(conversation_id, dataset_name, "user", question)
+        if get_setting("chat_history_enabled", True):
+            save_chat_message(conversation_id, dataset_name, "user", question)
 
         with st.chat_message("user"):
             st.markdown(question)
@@ -556,7 +573,8 @@ def render_chat_with_data():
                 "role": "assistant",
                 "content": answer
             })
-            save_chat_message(conversation_id, dataset_name, "assistant", answer)
+            if get_setting("chat_history_enabled", True):
+                save_chat_message(conversation_id, dataset_name, "assistant", answer)
 
         except json.JSONDecodeError:
             st.error(

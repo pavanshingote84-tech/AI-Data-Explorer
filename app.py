@@ -3,6 +3,7 @@ import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
 import plotly.express as px
+from app_pages.help_guide import render_help_guide
 from app_pages.chat_with_data import render_chat_with_data
 from app_pages.chat_history import render_chat_history
 from app_pages.export_center import render_export_center
@@ -15,6 +16,7 @@ from app_pages.data_management import render_data_management
 from app_pages.data_cleaning import render_data_cleaning
 from app_pages.sql_query_lab import render_sql_query_lab
 from core.storage import initialize_database, load_all_datasets
+from app_pages.settings import render_settings, load_settings
 from app_pages.sql_query_lab import render_sql_query_lab
 
 # ==========================================
@@ -35,12 +37,32 @@ st.set_page_config(
 # LOAD CSS
 # ==========================================
 
+APP_SETTINGS = load_settings()
+
+
 if CSS_FILE.exists():
     with open(CSS_FILE, "r", encoding="utf-8") as file:
         st.markdown(
             f"<style>{file.read()}</style>",
             unsafe_allow_html=True
         )
+
+# Apply saved appearance preferences.
+_theme = APP_SETTINGS.get("theme", "Midnight Purple")
+_font = {"Small": "13px", "Medium": "15px", "Large": "17px"}.get(APP_SETTINGS.get("font_size"), "15px")
+if _theme == "Light":
+    _bg, _panel, _fg, _muted, _accent = "#F4F7FB", "#FFFFFF", "#172033", "#526078", "#2563EB"
+elif _theme == "Dark Blue":
+    _bg, _panel, _fg, _muted, _accent = "#081426", "#10213A", "#E8F0FF", "#A9BCD8", "#38BDF8"
+else:
+    _bg, _panel, _fg, _muted, _accent = "#100B1D", "#1B1230", "#F4EEFF", "#B9A5D5", "#A78BFA"
+_sidebar_width = "250px" if APP_SETTINGS.get("sidebar_style") == "Expanded" else "205px"
+st.markdown(f"""<style>
+.stApp {{ background-color:{_bg}; color:{_fg}; font-size:{_font}; }}
+[data-testid="stSidebar"] {{ background-color:{_panel}; min-width:{_sidebar_width}; max-width:{_sidebar_width}; }}
+[data-testid="stHeader"] {{ background-color:{_bg}; }}
+.stApp p, .stApp label, .stApp span {{ font-size: inherit; }}
+</style>""", unsafe_allow_html=True)
 
 # ==========================================
 # BRANDING AND NAVIGATION
@@ -541,12 +563,10 @@ elif active_page == "Export Center":
     render_export_center()
 
 elif active_page == "Settings":
-    st.markdown("### ⚙️ Settings")
-    st.info("Manage AI configuration and application preferences.")
+    render_settings()
 
 elif active_page == "Help & Guide":
-    st.markdown("### 📖 Help & Guide")
-    st.info("Learn how to use  AI DATA EXPLORER.")
+    render_help_guide()
 
 # ==========================================
 # FOOTER
